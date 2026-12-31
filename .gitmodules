@@ -10,4 +10,4 @@
 	url = https://github.com/DevD4v3/SampSharp.OpenMp.Streamer
 [submodule "external/omp-streamer-component"]
 	path = external/omp-streamer-component
-	url = https://github.com/OpenSamp/omp-streamer-component
+	url = https://github.com/DevD4v3/omp-streamer-component.git
