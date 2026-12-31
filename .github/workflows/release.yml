@@ -39,7 +39,8 @@ jobs:
             -B build \
             -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
-            -DSTREAMER_ARCH=x64
+            -DSTREAMER_ARCH=x64 \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
       - name: Build Streamer
         working-directory: external/omp-streamer-component
@@ -53,7 +54,8 @@ jobs:
         run: |
           cmake \
             -B build \
-            -DCMAKE_BUILD_TYPE=Release
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
       - name: Build SampSharp.Streamer
         working-directory: external/SampSharp.OpenMp.Streamer
