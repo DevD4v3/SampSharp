@@ -7,11 +7,19 @@ on:
 
 jobs:
   build-linux:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
           submodules: recursive
+
+      - name: Check GLIBC version
+        run: |
+          echo "GLIBC version:"
+          ldd --version
+          echo ""
+          echo "System information:"
+          cat /etc/os-release
 
       - name: Install dependencies
         run: |
@@ -21,7 +29,8 @@ jobs:
             g++ \
             cmake \
             ninja-build \
-            build-essential
+            build-essential \
+            binutils
 
       #
       # SampSharp
@@ -46,6 +55,12 @@ jobs:
         working-directory: external/omp-streamer-component
         run: cmake --build build --config Release
 
+      - name: Inspect Streamer GLIBC requirements
+        working-directory: external/omp-streamer-component
+        run: |
+          echo "GLIBC requirements:"
+          readelf --version-info build/bin/streamer.so | grep -o 'GLIBC_[0-9.]*' | sort -Vu
+
       #
       # SampSharp.OpenMp.Streamer
       #
@@ -68,9 +83,9 @@ jobs:
         run: |
           mkdir -p artifacts/components-linux
 
-          cp build/artifacts/sampsharp-component/*.so artifacts/components-linux/ || true
-          cp external/omp-streamer-component/build/bin/streamer.so artifacts/components-linux/ || true
-          cp external/SampSharp.OpenMp.Streamer/build/artifacts/*.so artifacts/components-linux/ || true
+          cp build/artifacts/sampsharp-component/*.so artifacts/components-linux/
+          cp external/omp-streamer-component/build/bin/streamer.so artifacts/components-linux/
+          cp external/SampSharp.OpenMp.Streamer/build/artifacts/*.so artifacts/components-linux/
 
           ls -la artifacts/components-linux
 
